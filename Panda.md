@@ -1,6 +1,6 @@
 ## Main Features
 
-- [Filtering]()
+- [Filtering](https://github.com/Wecloset/pandaFE/issues/69)
 - [Search Engine]()
 - [External api - google, kakao login]()
 - [Infinite Scrolling]()
