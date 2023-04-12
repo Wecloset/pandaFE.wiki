@@ -8,7 +8,8 @@
 - [Custom Hooks]()
 - [State Management]()
 
-## Trouble Shooting
+<h2>Trouble Shooting</h2>
+
 - #### [prisma db push error]()
 - #### [aws s3 file upload]()
 - #### [social signup]()
