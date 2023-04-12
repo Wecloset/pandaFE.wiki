@@ -1,4 +1,4 @@
-### Project
+## Project
 
 - 📌 [프로젝트 칸반보드](https://github.com/orgs/Wecloset/projects/1/views/2)
 - 📌 [페이지 기획/UI](https://www.figma.com/file/z9rKNkQ6Z6JiOrGszUICR9/PANDA?node-id=0-1&t=OregN4Mb2nRLsCBV-0)
