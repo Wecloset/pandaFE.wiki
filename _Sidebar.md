@@ -2,9 +2,7 @@
 <detail>
 <summary>first summary</summary>
 
-<ul>
-<li>first</li>
-<li>second</li>
-</ul>
+first
+second
 
 </detail>
