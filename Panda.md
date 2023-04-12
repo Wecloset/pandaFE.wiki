@@ -1,5 +1,3 @@
-Welcome to the pandaFE wiki!
-
 ### Project
 
 - 📌 [프로젝트 칸반보드](https://github.com/orgs/Wecloset/projects/1/views/2)
