@@ -12,8 +12,6 @@
 
 모든 상황에 대응하기 어렵지만 예측이 가능한 오류에 대해서는 발생시 사용자에게 에러에 대해 인지시키고 다른 행동을 할 수 있도록 유도하여 서비스에 대한 부정적인 경험을 최소화한다.
 
-이 밖에 예측할 수 없는 오류 중 빈번하게 발생하는 네트워크 에러에 대해서 오류 발생시 Errorboundary컴포넌트에서 catch되도록하고 fallback값을 지정해서 보여줄 수도 있고 모달을 띄워 재시도및 취소가 가능하도록 했다.
-
 ### 요청 오류
 요청 실패시 useMutaion의 onError옵션을 통해 에러가 발생될 경우 실행될 함수를 설정.
 ```js
@@ -105,6 +103,9 @@ const clickComment = () => {
 ```
 
 ### Errorboundary
+예측할 수 없는 오류에 대한 처리를 위해 만들었다.(모든 오류에 대응할 수 없어서 먼저 가장 빈번하게 발생한다고 생각된 네트워크 에러에 대한 처리에 대한 코드만 추가했다.)
+오류 발생시 Errorboundary컴포넌트에서 catch되도록하고 fallback값을 지정해서 보여줄 수도 있고 커스텀 훅으로 만들었던 모달을 띄워 사용자가 재시도 하거나 취소할 수 있다.
+
 ```js
 class ErrorBoundary extends React.Component<Props, State> {
   constructor(props: Props) {
