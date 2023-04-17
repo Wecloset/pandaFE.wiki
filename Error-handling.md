@@ -150,6 +150,8 @@ class ErrorBoundary extends React.Component<Props, State> {
 export default ErrorBoundary;
 ```
 
++ 추가 에러 대응하기 위해 Sentry를 활용해보기
+
 <br/>
 
 ### Reference
