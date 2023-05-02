@@ -1,7 +1,7 @@
 aws s3에 이미지 파일을 업로드하는 과정에서 겪었던 오류들과 해결과정에 관한 기록!
 
 ## 원인과 해결방법
-prisma의 공식블로그 s3 파일업로드 부분을 참고 시도
+### 1.prisma의 공식블로그 s3 파일업로드 부분을 참고 시도
 
 https://www.prisma.io/blog/fullstack-nextjs-graphql-prisma-4-1k1kc83x3v#using-aws-s3-to-add-support-for-image-upload
 
@@ -44,6 +44,10 @@ const fetchImage = async (file?: any) => {
 → 405 (Method Not Allowed)에러가 발생🥲
 
 <img width="954" alt="스크린샷 2023-02-14 오후 2 45 04" src="https://user-images.githubusercontent.com/90922593/235632787-1ee590f0-e4ca-4709-920d-3b65ef67c81c.png">
+
+<br/>
+
+### 2.aws s3 bucket의 CORS 정책을 수정
 
 type이 'cors'인것을 보고 CORS부터 수정해보았다.
 
@@ -95,6 +99,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 <img width="946" alt="스크린샷 2023-02-14 오후 10 59 16" src="https://user-images.githubusercontent.com/90922593/235635488-04f0858d-98eb-4688-90ab-06ad80290819.png">
 200이라 성공한줄 알았지만 업로드된 파일의 url을클릭했을 때 검은화면만 나오고 이미지가 제대로 업로드되지 않았음을 확인했다.
 
+<br/>
+
+### 3.또 다른 해결방법 추가
+
 구글링 중 비슷한 상황의 질문을 발견했고 해결방법. 
 - Body에 base64 문자의 형식을 넣어야한다.
 - upload메서드가 아닌 putObject를 써야한다.
@@ -105,6 +113,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 <img width="456" alt="스크린샷 2023-02-14 오후 5 13 07" src="https://user-images.githubusercontent.com/90922593/235635941-83b5581c-1379-47a7-acfa-b0330d78d729.png">
 
 → 결과는??? 똑같았다..
+
+<br/>
+
+### 4.공식문서를 참고해 클라이언트측 코드로 수정
 
 aws s3의 공식문서로 돌아가서 관련내용을 전부 찾아봤다.. 👉 [AWS SDK for JavaScript](https://docs.aws.amazon.com/ko_kr/sdk-for-javascript/v3/developer-guide/welcome.html)
 
@@ -177,7 +189,7 @@ export const getStaticProps = async () => {
 
 드디어 s3 bucket에 잘 업로드되고 url을 클릭했을 때 브라우저에서 이미지가 잘 뜨는것을 확인할 수 있었다🥲👍
 
-### 남겨진 문제
+## 남겨진 문제
 
 credential을 컴포넌트에 미리 보내주기위해 `getStaticProps`를 사용한것이 올바른 해결책인지에 대한 고민이 필요하다.
 
