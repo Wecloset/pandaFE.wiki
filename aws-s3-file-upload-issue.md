@@ -181,6 +181,11 @@ export const getStaticProps = async () => {
 };
 ```
 
+>**credential관련 내용추가**  
+env환경변수 파일을 읽을 수 없는 이유는 기본적으로 node.js환경에서만 사용이 가능하기 때문이다.  
+서버와 브라우저 모두에서 환경변수를 사용하려면, 변수명 앞에 "NEXT_PUBLIC_" 을 붙여줘야 한다!  
+👉[브라우저에 환경변수 노출](https://nextjs.org/docs/pages/building-your-application/configuring/environment-variables#exposing-environment-variables-to-the-browser)
+
 → 결과는... 
 
 성공이다!
@@ -188,8 +193,4 @@ export const getStaticProps = async () => {
 <img width="900" alt="스크린샷 2023-02-14 오후 11 19 40" src="https://user-images.githubusercontent.com/90922593/235639724-72f6dabf-ee6e-46de-94ba-4c360a1b0d88.png">
 
 드디어 s3 bucket에 잘 업로드되고 url을 클릭했을 때 브라우저에서 이미지가 잘 뜨는것을 확인할 수 있었다🥲👍
-
-## 남겨진 문제
-
-credential을 컴포넌트에 미리 보내주기위해 `getStaticProps`를 사용한것이 올바른 해결책인지에 대한 고민이 필요하다.
 
